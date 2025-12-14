@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Venty</title>
+    
+    <!-- Import Inter Font for clean, modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    
+
+    <style>
+      /* --- Venty Design System 3.0: CTA Redesign --- */
+      
+      :root {
+        --surface-0-raw: 248 249 251;  /* #F8F9FB */
+        --surface-1-raw: 255 255 255;  /* #FFFFFF */
+        --border-color-raw: 226 232 240;
+        --text-primary-raw: 31 41 55;   /* #1F2937 */
+        --text-secondary-raw: 75 85 99; /* #4B5563 */
+        --brand-primary-raw: 65 105 225; /* #4169E1 */
+        --brand-on-primary-raw: 255 255 255;
+        --brand-accent-raw: 93 173 226; /* #5DADE2 */
+        --feedback-success-raw: 46 204 113; /* #2ECC71 */
+        --feedback-warning-raw: 243 156 18; /* #F39C12 */
+        --feedback-error-raw: 231 76 60;    /* #E74C3C */
+        --feedback-error-bg-raw: 254 242 242;
+        --feedback-info-raw: 93 173 226;    /* #5DADE2 */
+        --feedback-info-bg-raw: 236 245 252; /* soft info bg */
+        --neutral-raw: 149 165 166;         /* #95A5A6 */
+        --shadow-color: rgba(16, 24, 40, 0.14);
+        --btn-shadow: 0 4px 6px -1px rgba(65, 105, 225, 0.3), 0 2px 4px -1px rgba(65, 105, 225, 0.15);
+        --btn-shadow-hover: 0 10px 15px -3px rgba(65, 105, 225, 0.4), 0 4px 6px -2px rgba(65, 105, 225, 0.2);
+      }
+
+      html.dark {
+        --surface-0-raw: 31 31 31;   /* #1F1F1F */
+        --surface-1-raw: 44 44 44;   /* #2C2C2C */
+        --border-color-raw: 70 70 70;
+        --text-primary-raw: 243 244 246;
+        --text-secondary-raw: 156 163 175;
+        --brand-primary-raw: 65 105 225; /* keep Royal Blue */
+        --brand-on-primary-raw: 255 255 255;
+        --brand-accent-raw: 93 173 226;
+        --feedback-success-raw: 46 204 113;
+        --feedback-warning-raw: 243 156 18;
+        --feedback-error-raw: 231 76 60;
+        --feedback-error-bg-raw: 60 20 20; /* darker bg hint */
+        --feedback-info-raw: 93 173 226;
+        --feedback-info-bg-raw: 35 45 55;
+        --neutral-raw: 149 165 166;
+        --shadow-color: rgba(0, 0, 0, 0.5);
+        --btn-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        --btn-shadow-hover: 0 10px 15px -3px rgba(65, 105, 225, 0.25);
+      }
+      
+      html.trader {
+        /* Trader Mode - retained */
+        --surface-0-raw: 13 13 16;
+        --surface-1-raw: 26 26 31; 
+        --border-color-raw: 45 45 50;
+        --text-primary-raw: 248 250 252;
+        --text-secondary-raw: 148 163 184;
+        --brand-primary-raw: 229 57 53;     /* Vivid Red */
+        --brand-on-primary-raw: 255 255 255;
+        --shadow-color: rgba(0, 0, 0, 0.5);
+        --btn-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        --btn-shadow-hover: 0 10px 15px -3px rgba(229, 57, 53, 0.3);
+      }
+
+      /* CSS Variables Map */
+      :root {
+        --bg-primary: rgb(var(--surface-0-raw));
+        --bg-secondary: rgb(var(--surface-1-raw));
+        --bg-tertiary: rgba(var(--text-secondary-raw), 0.1);
+        --border-primary: rgb(var(--border-color-raw));
+        
+        --text-primary: rgb(var(--text-primary-raw));
+        --text-secondary: rgb(var(--text-secondary-raw));
+        --text-tertiary: rgba(var(--text-secondary-raw), 0.6);
+        
+        --brand-primary: rgb(var(--brand-primary-raw));
+        --brand-on-primary: rgb(var(--brand-on-primary-raw));
+        --brand-accent: rgb(var(--brand-accent-raw));
+        
+        --feedback-error: rgb(var(--feedback-error-raw));
+        --feedback-error-bg: rgb(var(--feedback-error-bg-raw));
+        --feedback-success: rgb(var(--feedback-success-raw));
+        --feedback-warning: rgb(var(--feedback-warning-raw));
+        --feedback-info: rgb(var(--feedback-info-raw));
+        --feedback-info-bg: rgb(var(--feedback-info-bg-raw));
+        --neutral: rgb(var(--neutral-raw));
+
+        /* Component Properties */
+        --radius-lg: 12px;
+        --radius-xl: 16px;
+        
+        /* Updated Shadows */
+        --shadow-sm: 0 6px 16px -2px var(--shadow-color), 0 2px 6px -2px var(--shadow-color);
+        --shadow-md: 0 12px 28px -8px var(--shadow-color), 0 6px 14px -6px var(--shadow-color);
+        --shadow-lg: 0 22px 48px -12px var(--shadow-color), 0 12px 24px -10px var(--shadow-color);
+      }
+
+      /* --- Global Reset & Base Styles --- */
+      html, body, #root {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      @supports (padding-top: env(safe-area-inset-top)) {
+        body { padding-bottom: env(safe-area-inset-bottom); }
+      }
+      
+      /* --- Cards --- */
+      .card {
+        background-color: var(--bg-secondary);
+        border-radius: var(--radius-xl);
+        padding: 1.5rem;
+        border: 1px solid var(--border-primary);
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+
+      .card:hover,
+      .card:focus-within {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
+        border-color: rgba(var(--brand-primary-raw), 0.25);
+      }
+
+      .card.cursor-pointer:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+        border-color: rgba(var(--brand-primary-raw), 0.3);
+      }
+
+      @media (max-width: 768px) {
+        .card { padding: 1rem; }
+      }
+      
+      /* Typography */
+      h1, h2, h3, h4, h5, h6 {
+        color: var(--text-primary);
+        letter-spacing: -0.02em;
+      }
+      
+      /* --- CTA Button System --- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.875rem 1.5rem; /* Spacious padding */
+        border-radius: var(--radius-xl);
+        font-weight: 700; /* Bold text */
+        font-size: 0.95rem;
+        line-height: 1.25;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid transparent;
+        position: relative;
+        overflow: hidden;
+        gap: 0.5rem; /* Space between icon and text */
+        width: 100%; /* Default full width on mobile contexts, restricted via classes elsewhere */
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none !important;
+        box-shadow: none !important;
+        filter: grayscale(0.5);
+      }
+
+      /* Primary CTA */
+      .btn-primary {
+        background-color: var(--brand-primary);
+        color: var(--brand-on-primary);
+        box-shadow: var(--btn-shadow);
+      }
+
+      .btn-primary:not(:disabled):hover {
+        transform: translateY(-2px);
+        box-shadow: var(--btn-shadow-hover);
+        filter: brightness(1.05); /* Subtle brightening */
+      }
+
+      .btn-primary:not(:disabled):active {
+        transform: translateY(0);
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Secondary CTA */
+      .btn-secondary {
+        background-color: var(--bg-tertiary);
+        color: var(--text-primary);
+        border-color: transparent;
+      }
+
+      .btn-secondary:not(:disabled):hover {
+        background-color: rgba(var(--text-secondary-raw), 0.2);
+        color: var(--brand-primary);
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Outline CTA */
+      .btn-outline {
+        background-color: transparent;
+        border: 2px solid var(--brand-primary);
+        color: var(--brand-primary);
+      }
+
+      .btn-outline:not(:disabled):hover {
+        background-color: var(--bg-tertiary);
+      }
+
+      /* Ghost CTA */
+      .btn-ghost {
+        background-color: transparent;
+        color: var(--text-secondary);
+        box-shadow: none;
+        padding: 0.5rem 1rem;
+      }
+
+      .btn-ghost:not(:disabled):hover {
+        background-color: var(--bg-tertiary);
+        color: var(--text-primary);
+      }
+
+      /* Danger CTA */
+      .btn-danger {
+        background-color: rgba(var(--feedback-error-raw), 0.1);
+        color: var(--feedback-error);
+      }
+      
+      .btn-danger:not(:disabled):hover {
+        background-color: rgba(var(--feedback-error-raw), 0.2);
+      }
+
+      /* Icon adjustment within buttons */
+      .btn svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        flex-shrink: 0;
+      }
+
+      /* Inputs */
+      input, textarea, select {
+        background-color: var(--bg-secondary);
+        border: 1px solid var(--border-primary);
+        border-radius: var(--radius-lg);
+        color: var(--text-primary);
+        font-family: inherit;
+      }
+      input:focus, textarea:focus, select:focus { 
+        outline: none;
+        border-color: var(--brand-primary); 
+        box-shadow: 0 0 0 3px rgba(var(--brand-primary-raw), 0.2);
+      }
+      
+      /* Toggle Switch */
+      .ios-switch { width: 50px; height: 30px; position: relative; display: inline-block; }
+      .ios-switch input { opacity: 0; width: 0; height: 0; }
+      .ios-switch .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--bg-tertiary); transition: .4s; border-radius: 34px; }
+      .ios-switch .slider:before { position: absolute; content: ""; height: 26px; width: 26px; left: 2px; bottom: 2px; background-color: white; transition: .4s; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+      .ios-switch input:checked + .slider { background-color: var(--brand-primary); }
+      .ios-switch input:checked + .slider:before { transform: translateX(20px); }
+
+      /* --- Modern Navigation Arrows --- */
+      .arrow-btn {
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        border: 1px solid rgba(var(--brand-primary-raw), 0.25);
+        color: var(--brand-primary);
+        background: rgba(var(--brand-primary-raw), 0.10);
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        backdrop-filter: blur(6px);
+      }
+      .arrow-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
+        background: rgba(var(--brand-primary-raw), 0.16);
+        border-color: rgba(var(--brand-primary-raw), 0.35);
+      }
+      .arrow-btn:active {
+        transform: translateY(0);
+        box-shadow: var(--shadow-sm);
+        background: rgba(var(--brand-primary-raw), 0.22);
+      }
+      .arrow-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+      html.dark .arrow-btn {
+        border-color: rgba(var(--brand-primary-raw), 0.35);
+        color: var(--brand-primary);
+        background: rgba(var(--brand-primary-raw), 0.15);
+      }
+      html.dark .arrow-btn:hover {
+        background: rgba(var(--brand-primary-raw), 0.22);
+      }
+
+      /* --- Smooth & Elegant Scrollbars --- */
+      html {
+        scrollbar-width: thin; /* Firefox */
+        scrollbar-color: rgba(var(--brand-primary-raw), 0.45) rgba(var(--text-secondary-raw), 0.12);
+      }
+      * {
+        scroll-behavior: smooth;
+      }
+      /* WebKit-based browsers (Chrome, Edge, Safari) */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(var(--text-secondary-raw), 0.08);
+      }
+      ::-webkit-scrollbar-thumb {
+        background-color: rgba(var(--brand-primary-raw), 0.45);
+        border-radius: 8px;
+        border: 2px solid transparent; /* create padding inside thumb */
+        background-clip: content-box;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(var(--brand-primary-raw), 0.60);
+      }
+      html.dark ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.10);
+      }
+      html.dark ::-webkit-scrollbar-thumb {
+        background-color: rgba(var(--brand-primary-raw), 0.55);
+      }
+
+    </style>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Inter', 'serif'],
+            },
+            colors: {
+              'bg-primary': 'var(--bg-primary)', 
+              'bg-secondary': 'var(--bg-secondary)',
+              'bg-tertiary': 'var(--bg-tertiary)',
+              'border-primary': 'var(--border-primary)',
+              'text-primary': 'var(--text-primary)', 
+              'text-secondary': 'var(--text-secondary)',
+              'text-tertiary': 'var(--text-tertiary)',
+              'brand-primary': 'var(--brand-primary)',
+              'brand-on-primary': 'var(--brand-on-primary)',
+              'brand-accent': 'var(--brand-accent)',
+              'feedback-success': 'var(--feedback-success)',
+              'feedback-error': 'var(--feedback-error)',
+              'feedback-warning': 'var(--feedback-warning)',
+            },
+            boxShadow: {
+                'card': 'var(--shadow-sm)',
+                'card-hover': 'var(--shadow-md)',
+                'floating': 'var(--shadow-lg)',
+                'btn': 'var(--btn-shadow)',
+            }
+          },
+        },
+      };
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
